@@ -1,7 +1,11 @@
 #include "sort.h"
 
 /**
- * main - Desc
+ * bubble_sort - Sorts an array using bubble sort,
+ * prints the array every time it switches something
+ *
+ * @array: Address of the array
+ * @size: Number of ints in the array
  *
  * Return: 0 when program is done
  */
@@ -24,7 +28,6 @@ void bubble_sort(int *array, size_t size)
 				array[i] = tmp;
 				print_array(array, size);
 			}
-			
 		}
 	}
 }
