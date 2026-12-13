@@ -1,75 +1,48 @@
 #include "sort.h"
 
-void remove_node(listint_t *node)
+/**
+ * swap_nodes - Swaps the position fo two nodes in a doubly linked list
+ *
+ * @first: First node to swap with second
+ * @second: Second node to swap with first
+ */
+void swap_nodes(listint_t *first, listint_t *second)
 {
-	if (!node)
-		return;
+	first->next = second->next;
+	second->prev = first->prev;
+	first->prev = second;
+	second->next = first;
 
-	if (node->next)
-	{
-		node->next->prev = node->prev;
-		node->next = NULL;
-	}
+	if (second->prev)
+		second->prev->next = second;
 
-	if (node->prev)
-	{
-		node->prev->next = node->next;
-		node->prev = NULL;
-	}
-}
-
-void insert_node_between(listint_t *first, listint_t *second, listint_t *new)
-{
-	if (!first || !second || !new)
-		return;
-
-	new->next = second;
-	new->prev = first;
-	if (first)
-		first->next = new;
-	if (second)
-		second->prev = new;
+	if (first->next)
+		first->next->prev = first;
 }
 
 /**
- * insertion_sort_list - 
+ * insertion_sort_list - Sorts a doubly linked list with insertion sort
  *
- * @list: Address of the first node in the list
+ * @list: Head of the list to sort
  */
 void insertion_sort_list(listint_t **list)
 {
-	listint_t **sorted_list, **newhead, *node, *curr;
+	listint_t *curr, *next;
 
 	if (!list || !*list || !(*list)->next)
 		return;
 
-	node = *list;
-	*list = (*list)->next;
-	remove_node(node);
-	*newhead = node;
-
-	while (*list)
+	curr = (*list)->next;
+	while (curr)
 	{
-		curr = *newhead;
-		node = *list;
-		*list = (*list)->next;
-		if (node->n <= curr->n)
+		next = curr->next;
+		while (curr->prev && curr->prev->n > curr->n)
 		{
-			while (node && curr && node->n <= curr->n)
-			{
-				curr = curr->prev;
-				*newhead = node;
-			}
-			insert_node_between(curr->prev, curr, node);
-			while ((*newhead)->prev)
-				*newhead = (*newhead)->prev;
+			swap_nodes(curr->prev, curr);
+			if (!curr->prev)
+				*list = curr;
+			print_list(*list);
 		}
-		if (node->n > curr->n)
-		{
-			while (node && curr && node->n > curr->n)
-				curr = curr->next;
-			insert_node_between(curr->prev, curr, node);
-		}
+		curr = next;
 	}
-
 }

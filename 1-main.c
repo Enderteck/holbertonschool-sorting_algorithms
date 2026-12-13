@@ -41,7 +41,9 @@ listint_t *create_listint(const int *array, size_t size)
 int main(void)
 {
 	listint_t *list;
-	int array[] = {19, 48, 99, 71, 13, 52, 96, 73, 86, 7};
+	int array[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+	int array2[] = {19, 48, 99, 71, 13, 52, 96, 73, 86, 7};
+	int array3[] = {10, 9, 8, 7, 6, 5, 4, 3, 2, 1};
 	size_t n = sizeof(array) / sizeof(array[0]);
 
 	list = create_listint(array, n);
@@ -52,5 +54,28 @@ int main(void)
 	insertion_sort_list(&list);
 	printf("\n");
 	print_list(list);
+	printf("------------------\n");
+
+	n = sizeof(array2) / sizeof(array2[0]);
+	list = create_listint(array2, n);
+	if (!list)
+		return (1);
+	print_list(list);
+	printf("\n");
+	insertion_sort_list(&list);
+	printf("\n");
+	print_list(list);
+	printf("------------------\n");
+
+	n = sizeof(array3) / sizeof(array3[0]);
+	list = create_listint(array3, n);
+	if (!list)
+		return (1);
+	print_list(list);
+	printf("\n");
+	insertion_sort_list(&list);
+	printf("\n");
+	print_list(list);
+	printf("------------------\n");
 	return (0);
 }
