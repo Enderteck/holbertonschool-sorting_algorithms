@@ -1,12 +1,13 @@
 #include "sort.h"
 
 /**
- * swap_nodes - Swaps the position fo two nodes in a doubly linked list
+ * swap_adjacent_nodes - Swaps the position fo two adjacent nodes,
+ * in a doubly linked list
  *
  * @first: First node to swap with second
  * @second: Second node to swap with first
  */
-void swap_nodes(listint_t *first, listint_t *second)
+void swap_adjacent_nodes(listint_t *first, listint_t *second)
 {
 	first->next = second->next;
 	second->prev = first->prev;
@@ -38,7 +39,7 @@ void insertion_sort_list(listint_t **list)
 		next = curr->next;
 		while (curr->prev && curr->prev->n > curr->n)
 		{
-			swap_nodes(curr->prev, curr);
+			swap_adjacent_nodes(curr->prev, curr);
 			if (!curr->prev)
 				*list = curr;
 			print_list(*list);
